@@ -1,0 +1,566 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{.125in}
+\setlength{\textheight}{9in}
+\setlength{\topmargin}{-.65in}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FO}{\mathrm{FO}^2(\sim,{+}1)}
+\newcommand{\capfour}[1]{\min(4,#1)}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\nexp}{\textnormal{NEXPTIME}}
+\newcommand{\NP}{\textnormal{NP}}
+\title{Reordering excursions in data words:\\a palette proof for two variables with successor}
+\author{Yuanhongde Wang}
+\date{Research preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give another proof of the known nondeterministic single-exponential
+bound for finite satisfiability with data equality and successor.
+The same bound holds for satisfiability on $\omega$-words.
+The device is to color whole data classes before counting them.
+At three visits to one state, exchanging the two intervening subruns
+rules out a decreasing triple of equally oriented boundary pairs in a maximum-score run.
+This gives a linear palette on finite runs without any bound on the
+number of visits by one data value. On infinite runs, a finite prefix
+and a countable assignment argument suffice. We obtain NP-completeness
+of nonemptiness for weak data automata and their B\"uchi version, and
+NEXPTIME-completeness for both word problems. No priority claim is made.
+\end{abstract}
+
+\section{Question and answer}
+A data word has a letter from a finite alphabet and a value from an
+infinite set at each position. Its positions form a nonempty finite
+initial segment of the positive integers or all positive integers.
+A class consists of all positions with a given value. The logic $\FO$
+has two reusable variables, position equality, letter predicates,
+data equality $\sim$ and immediate successor. In particular there is no
+order on positions, no order on values and no class successor.
+
+Boja\'nczyk, David, Muscholl, Schwentick and Segoufin
+\cite[author version, p.~22, \S10, penultimate paragraph]{journal}
+ask, in an unnumbered conjecture, for a double rather than triple
+nondeterministic exponential bound, or better, on words.
+The conference discussion \cite[p.~10 of the manuscript]{lics} already
+states the double bound. Niewerth and Schwentick \cite[\S3]{ns}
+give a double bound, and Niewerth \cite[Theorem 12.2]{thesis}
+proves the single bound on finite words. Thus the finite upper bound
+below is an alternative proof, not the resolution of a still-open
+conjecture. We give the two word semantics separately.
+
+\begin{theorem}\label{main}
+Given a sentence of $\FO$, deciding whether it holds on some finite
+data word is $\nexp$-complete. Deciding whether it holds on some
+data $\omega$-word is also $\nexp$-complete.
+\end{theorem}
+The upper bounds also allow arbitrary unary propositions, or an
+existential monadic prefix. If empty finite words are allowed, evaluate
+that case separately. Hardness below does not require letter tests.
+
+\section{Runs, zones and palettes}
+We first work in an explicit finite representation. A machine has $q$
+states, an initial state, and final states for finite acceptance or
+B\"uchi states for infinite acceptance. A transition reads a letter
+and the bit saying whether the next position has the same value
+(false at the last finite position). It emits a symbol in a finite
+alphabet $\Gamma$. The input word itself is existentially chosen.
+Treat a visit to a B\"uchi state as a mark on the arriving transition.
+
+For each used value $d$ let $h_d$ be the vector of multiplicities of
+output symbols in its class, capped coordinatewise at four. We allow:
+\begin{itemize}
+\item a Boolean circuit checking each $h_d$;
+\item a list of Boolean tests $g_j$ on these vectors, and a circuit
+checking the vector of totals $\capfour{\sum_d g_j(h_d)}$.
+\end{itemize}
+All circuits and transitions are explicit. An infinite count caps at
+four. Call this a counting machine. The three constraints of weak data
+automata \cite[\S3]{kst} are special cases: a key permits at most one
+occurrence in a class; an inclusion requires a symbol from a specified
+set when a given symbol occurs; a denial forbids co-occurrence.
+The convention for a finite end bit can also be adjusted by a guessed
+last step checked by the finite control.
+
+A \emph{zone} is a maximal interval of constant value. A finite zone
+is a nonempty path with bits $1^*0$. Its interface consists of its
+entry state, exit state and whether it contains a mark. There are at
+most $m=2q^2$ such interfaces. A terminal infinite zone, if present,
+has all bits one and must itself satisfy B\"uchi acceptance.
+The owner of a zone is its data value. A palette assigns one color to
+each owner, not one to each occurrence. Consecutive zones must have
+different colors.
+
+\begin{lemma}[Finite rearrangement]\label{finite}
+A finite sequence of zones in a run can be reordered, keeping the first
+and last zones in place, so that it remains a path with distinct
+consecutive owners and admits a palette of $16q+1$ colors.
+The last zone may be infinite. Each zone retains all its transitions
+and its owner.
+\end{lemma}
+\begin{proof}
+Rank the finitely many owners by distinct natural numbers. Among
+admissible permutations with the stated endpoints maximize
+$\sum ax$ over internal boundaries, where $a,x$ are the ranks
+immediately before and after a boundary.
+Such permutations include the original order. Record the pairs
+$(a,x)$ separately by boundary state and by sign of $a-x$.
+
+One record cannot contain $(a,x),(b,y),(c,z)$ with
+$a<b<c$ and $x>y>z$. Indeed either $c<z$ or $x<a$, so every left
+owner differs from every right owner. Cut at these three boundaries
+in their order of occurrence, writing the path as $P U V S$.
+Both $U,V$ are excursions from the same state to itself.
+The path $P V U S$ is legal: each new join has the old boundary state
+and unequal owners. Neither outer piece is empty.
+Its three new joins cyclically permute the right endpoints relative
+to the left ones. Regardless of the order of the cuts, the new
+contribution is one of
+\[
+           ay+bz+cx,\qquad az+bx+cy .
+\]
+Both exceed $ax+by+cz$: swap two inverted partners and then another
+inverted pair, gaining a product of positive differences each time.
+All other contributions are unchanged. This contradicts maximality.
+
+Here is the counting argument, also used in the formal proof.
+In each record separate pairs having a strictly earlier first
+coordinate with a strictly larger second coordinate somewhere in
+the record from pairs not having such a predecessor. Neither part
+contains an inversion: in the former part it would extend to a
+forbidden triple. On any $k$ ranks a part has at most $2k$ distinct
+pairs. Charge the last pair of each row to the row and all other
+pairs to their columns. A column charged in two rows would give an
+inversion using a later column of the earlier row.
+
+Include the transposed records as well; these also exclude decreasing
+triples, by reversing the triple. We now have at most $4q$ records
+covering the symmetric adjacency relation. Every induced set of $k$
+owners thus has at most $16qk$ ordered adjacent pairs. Remove a vertex
+of degree at most $16q$, color the remainder inductively, and give the
+removed vertex a color missed by its neighbors.
+\end{proof}
+
+\begin{lemma}[Infinite palette]\label{inf}
+If a counting machine accepts with infinitely many zones then it
+accepts with a palette of at most $3m+3(16q+1)$ colors.
+\end{lemma}
+\begin{proof}
+Classify finite interfaces by whether their occurrences use finitely
+or infinitely many distinct owners. Call them narrow and wide,
+respectively. For a narrow interface choose up to three owners occurring
+infinitely often at that interface, choosing all if fewer. Give the
+union $D$ of these chosen owners private colors.
+
+Cut after a nonempty finite prefix of zones so late that:
+(i) for each narrow interface only owners recurring infinitely there
+remain in the tail; (ii) for every owner of any narrow interface, all
+its capped counts have already been attained. This is possible because
+only finitely many owners are involved. Rearrange the prefix by
+Lemma~\ref{finite}, retaining its last zone. For owners outside $D$
+use the prefix color (an arbitrary default if absent) paired with
+one of three tags. Choose tags so that at every wide interface
+infinitely many different tail owners outside $D$ have each tag.
+To do this, cycle through the finitely many interface--tag requests
+infinitely often, using a previously untagged owner each time, and
+complete the tagging arbitrarily.
+
+Keep every tail slot originally occupied by $D$ fixed. A remaining
+narrow slot has three available private owners for its interface:
+otherwise its owner would already have been fixed. Fill these slots
+in increasing order avoiding both already filled neighbors, including
+the prefix endpoint. Use a copy of a zone from the chosen owner at
+this interface occurring after the cut in the original run. Counts
+cannot be spoiled: symbols in that copy already had count at least
+four in the prefix, and the displaced owner's counts were attained
+there too. The latter assertion uses (ii) for \emph{all} narrow owners,
+not just $D$.
+
+The remaining wide slots are empty. Their original zone tokens,
+with owners and paths attached, are to be permuted within each
+interface. Enumerate the empty slots and the tokens. Alternately
+serve the first unfilled slot and the first unused token. For a slot,
+choose an unused token of its interface with a tag avoiding both
+already placed nonprivate neighbors. For a token, choose an empty
+slot of its interface away from the prefix endpoint and from the
+finitely many already placed wide nonprivate tokens and their
+neighbors. This is possible since infinitely many candidates remain;
+any other occupied tail neighbor has a private color. If no wide
+interface exists this step is empty. Every slot and every token is
+eventually served. Interface marks are preserved, so infinitely many
+marked zones remain. The prefix and tail together have the required
+palette and the same capped class vectors as before.
+\end{proof}
+
+\section{A polynomial certificate}
+\begin{theorem}\label{count}
+Nonemptiness of counting machines is in $\NP$ under either semantics.
+\end{theorem}
+\begin{proof}
+Use the larger palette from Lemma~\ref{inf} in both cases. A slot
+type consists of a color and a finite interface, or a color and an
+entry state for a terminal infinite zone. All counts below belong to
+$\NN\cup\{\infty\}$, with $\infty$ countable.
+
+\paragraph{The path side.}
+A polynomial-size skeleton graph stores the current machine state
+and the preceding color (initially a dummy). Its edges are finite slot
+types with matching entry state and a different color; the update
+uses the exit state and new color. In the terminal infinite case a
+special edge instead goes to a fresh sink. Require one of:
+\begin{enumerate}
+\item a nonempty finite walk ending in a final machine state;
+\item a finite walk ending at the special sink;
+\item an infinite walk with infinitely many marked edges.
+\end{enumerate}
+Use case 1 for finite input, cases 2 and 3 for infinite input.
+For a finite walk guess the endpoint and support. Use positive
+integer edge counts on that support, with outgoing minus incoming
+equal to the start indicator minus the end indicator. Require weak
+connectivity on the used vertices including the endpoints. This is
+exact by the Euler trail criterion: add a closing edge, splice closed
+tours until all edges have been used, then cut there. A length-zero
+prefix is allowed separately when the endpoints coincide.
+
+For case 3 guess the nonempty set of edges traversed infinitely
+often. On their incident vertices they must be strongly connected
+and include a marked edge. Check a finite prefix as above ending
+on this support, allowing it also to use recurrent edges. Set the
+counts of recurrent edges to infinity, leaving all others at their
+prefix counts. This is exact: after the last transient edge a run
+stays on this support, and conversely a closed walk covering the
+support from the prefix endpoint can be repeated. Sum counts by
+slot type, not by individual skeleton edge.
+
+\paragraph{The class side.}
+A descriptor represents one owner. It lists its color and a
+nonempty list of at most $4|\Gamma|$ core zones of that color,
+with repetitions permitted, specifying the actual paths.
+For each output symbol select four of its occurrences, or all if
+fewer; taking the union of their zones yields such a core. Its capped
+vector $h$ is the full vector. A terminal infinite zone, when present,
+may need to be included even if all its symbols already saturate
+elsewhere. To ensure this, select one occurrence in that zone first
+for its symbol, then complete the selection. Check the class circuit
+on $h$.
+
+Paths have polynomial descriptions. In a finite zone protect the
+selected occurrences, the last transition and one mark if present.
+Delete loops separately in the intervening gaps until each gap has
+length at most $q$. The form $1^*0$, interface and capped core counts
+survive. For a terminal infinite zone take a prefix through all
+protected occurrences and beyond the last occurrence of every symbol
+with class count below four. Shorten its gaps in the same way.
+From its endpoint there is a path to a marked cycle using only
+saturated symbols and bit one: an accepting transition recurs in the
+finite graph of this suffix. Use a simple access path and a cycle
+through that transition. Verify this lasso directly, counting
+periodic symbols as saturated.
+
+Every noncore zone uses only symbols with $h(\gamma)=4$.
+A descriptor can supply arbitrarily many extra finite zones of
+any of its color's types admitting such a path. Availability is
+ordinary path existence with bits $1^*0$ and exact mark flag, tested
+in a polynomial product graph. No extra terminal zone is allowed.
+
+\paragraph{Matching counts.}
+Guess a list of descriptors $i$ with positive multiplicities $n_i$
+(finite or infinite). Write $v_{it}$ for the core count of slot type
+$t$. Require for each type
+\[
+          \text{path count}_t=\sum_i n_i v_{it}+e_t ,
+\]
+where $0\cdot\infty=0$ and $e_t$ can be positive only if some listed
+descriptor supplies this extra type. Check the global circuit on
+$\capfour{\sum_i n_i g_j(h_i)}$ for all coordinates $j$ taken together.
+All extras of a type may be supplied by just one copy of a supporting
+descriptor, even for infinitely many extras.
+
+The verifier checks that all core paths have their advertised types,
+that their capped sum is the claimed vector, and that every color
+belongs to the palette. These conditions suffice without further local tests. Give
+distinct values to distinct copies, form their core and extra
+tokens, and match them bijectively to the slots of each type.
+Countably infinite sets cause no difficulty. Every join has
+different colors, hence different owners. Every interior bit is
+correct, and the mark conditions imply acceptance. Conversely the
+palette lemmas and the core selection give these equalities from
+a run, initially without a polynomial support guarantee.
+
+\paragraph{Why few descriptors suffice.}
+Use columns consisting of the core counts and the Boolean global
+contributions. Let their dimension be $r$ and their coordinate bound
+$B=\max(1,4|\Gamma|)$. There are finitely many possible shortened
+descriptors, even though we never enumerate them. For every infinite
+coordinate of the column sum keep one infinite-multiplicity descriptor
+covering it with infinite multiplicity. Discard other infinite
+multiplicities, retaining one copy if needed for extra availability.
+They contribute zero to every finite coordinate. Reserve one copy
+supporting each required extra type unless already covered. These
+reservations and infinite descriptors cost only polynomial support.
+
+In the remaining finite multiset preserve the exact column sum with
+minimum support $s$ using its original descriptors. If
+$2^s>(sB+1)^r$, two subsets of the support have equal sum. Cancel
+their common part, then subtract copies of one side and add copies
+of the other until a multiplicity vanishes. Neither remaining side
+is empty since cores are nonempty. This contradicts minimality.
+The reverse inequality bounds $s$ polynomially: for $s\ge1$,
+$s\le r(\log_2(B+1)+\log_2 s)$ and $\log_2 s\le2\sqrt{s}$.
+This proof preserves extra permissions by reservation, not by
+assuming the column sum determines them.
+
+\paragraph{Why few bits suffice.}
+After guessing the supports, infinity flags and capped test results,
+all residual constraints are linear integer equalities or inequalities
+of polynomial encoding length. In particular there is no product of
+unknowns: core entries are explicit. Check infinity directly on both
+sides of each equality; cap four means a lower bound. Introduce
+nonnegative slack variables and shift positive variables to obtain
+$Ax=b$ over nonnegative integers.
+
+For completeness, take a lexicographically least solution. If $A$
+has $l\ge1$ rows and entries bounded in absolute value by $M\ge1$,
+columns with $x_i>l!M^l$ must be independent. Otherwise a minimal
+dependence, by minors on independent rows, gives a nonzero integral
+kernel vector on them with entries bounded by $l!M^l$ (a zero column
+uses coefficient one). Choose its sign to decrease the first changed
+coordinate. Adding it preserves nonnegativity, a contradiction.
+Move all remaining columns with their bounded coefficients to the
+right. The resulting right side has polynomial bit length. Solve on
+independent rows by Cramer's rule; determinant expansion gives
+polynomial bit length for the large coordinates too. Zero rows of
+constraints alone require no large witness. This completes the
+certificate bound.
+\end{proof}
+
+\begin{corollary}
+Nonemptiness of weak data automata and of weak B\"uchi data automata
+is $\NP$-complete.
+\end{corollary}
+\begin{proof}
+For hardness force a single class by the input bits. Output a marker
+and then one of two truth symbols for each variable, in fixed variable
+order. For every clause require inclusion of the marker's value in
+the union of value sets of the symbols satisfying that clause.
+A finite run ends there; an infinite run continues forever with a
+neutral symbol and bit one in an accepting loop. The finite control
+checks the entire bit pattern. The constraints hold exactly for
+satisfying assignments.
+\end{proof}
+
+\section{From formulas to capped counts}
+\begin{proof}[Upper bounds in Theorem~\ref{main}]
+Use the satisfiability normal form
+\[
+    \forall x\forall y\,\alpha(x,y)\quad\land\quad
+    \bigwedge_i\forall x\exists y\,\beta_i(x,y)
+\]
+with quantifier-free matrices. Work inside out, naming
+each quantified subformula with one free variable by a fresh unary
+predicate, and guessing truth bits for closed ones subject to their
+definitions and the outer Boolean condition. Negate universal
+quantifiers into existentials. For $P(x)\leftrightarrow\exists y\,\theta$
+use $\forall x\exists y(\neg P(x)\lor\theta)$ and
+$\forall x\forall y(\theta\to P(x))$. Closed definitions use a
+dummy variable on the nonempty domain. This takes polynomial size
+and works for both lengths.
+
+There are singly exponentially many unary types $t$, including the
+letter and new predicates. An output symbol describes the center
+type, the types at the immediate left and right (or absence), and
+the data equality bits to these neighbors. A finite control can
+guess such symbols, comparing overlapping information at consecutive
+steps and checking the input bits. Require left absence exactly at
+the start and right absence exactly at a finite end, forbidding it
+on infinite runs. This needs only singly exponentially many states
+and transitions, since a window has constant width.
+
+Here is how to check all nonlocal pairs without storing a set of
+types in the control. Write $b_d(t)$ for the capped number of
+positions of center type $t$ in class $d$, computed by adding the
+corresponding entries of $h_d$ and capping again. Guess a table
+\[
+       H(t,b)=\capfour{\#\{d:b_d(t)=b\}},\qquad 1\le b\le4.
+\]
+Check every guess by the global tests on $h_d$. This is a
+nondeterministic construction of one explicit machine, not a
+deterministic expansion over all possible tables.
+
+For each output symbol present in a class $d$, its window fixes
+all pairs from its center to itself and its actual neighbors. For
+other partners of type $t$ there are just two possibilities:
+\begin{itemize}
+\item In the same class compare $b_d(t)$ with the number of positions
+of that type and class in the window. A remote partner exists exactly
+when the former is larger, since at most three positions are removed.
+\item In a different class compare the number of neighbors of type $t$
+outside $d$ with
+\[
+           \sum_{b=1}^4 b\bigl(H(t,b)-[b_d(t)=b]\bigr).
+\]
+A remote partner exists exactly when the sum is larger. Indeed if
+any bucket is saturated it leaves at least three other classes after
+subtraction, more than the two possible neighbors. A remaining class
+of capped size four alone also suffices. Otherwise the computation is
+exact. Check nonnegative subtractions, automatic for a correct table.
+\end{itemize}
+In each remote case equality of positions and both successor atoms
+are false. Thus the class circuit can enumerate exactly the realized
+atomic pair types at the center, requiring $\alpha$ for all and a witness
+for each $\beta_i$. All centers of this output symbol in this class
+give the same answers. These tests work for infinite classes too.
+
+The circuits have polynomial size in the explicit window alphabet,
+table and normal form. A model supplies the guesses and run;
+conversely the checked table and windows certify the normal form.
+Theorem~\ref{count} now gives the claimed time bound.
+\end{proof}
+
+\section{Lower bounds without letter predicates}
+\begin{proof}[Lower bounds in Theorem~\ref{main}]
+We give details to avoid transferring a lower bound from a language
+with order. First use freely interpreted unary bits on a nonempty
+domain, with position equality only. For a fixed nondeterministic
+single-tape machine with all branches halting within $2^{p(n)}$
+steps, take a square of side $2^k$, where $k$ is polynomial and the
+side exceeds $2^{p(n)}+n+3$. Use a left-bounded tape with a left end
+marker and absorbing halts. The standard single-tape simulation with
+polynomial time overhead can be absorbed into $p$.
+
+Give each element $k$ bits for row and $k$ for column. Require an
+origin, uniqueness for equal addresses and, for each element, an
+element at the next address modulo $2^{2k}$. These are two-variable
+conditions: bit $i$ toggles on increment exactly when all lower bits
+are one. They force precisely the square. Use a finite unary tile label
+recording the previous, current and next tape cells of the same row
+and the updated center. A head cell carries its state and a choice of
+one legal instruction; the update of the three cells' center is
+determined by the triple, except for a fresh legal instruction when
+the updated center bears the head. More explicitly, write the head's
+new letter at its old site, preserve all other letters, and attach
+the new state at the site indicated by its move. Forbid a move out
+of the tape and require a padding symbol exactly in off-tape window
+entries. Allow a stationary step at a halt. Triples with multiple
+heads may be forbidden.
+
+Require horizontal overlaps of length two to agree, including
+instruction choices, and require each updated center to agree with
+the center just below it. Use nonwrapping increments in the
+relevant coordinate only. Initialize row zero by column constants
+for the input and head, with blanks elsewhere, and require an
+accepting head on the last row. Each condition is unary or a test
+on two addresses. By induction there is one head per row and its
+one instruction controls all changed cells. Conversely a padded
+accepting computation fills the square. The formula has polynomial
+length.
+
+To realize these bits in $\FO$, put $E(x)=\exists y\,
+(S(x,y)\land x\sim y)$, writing $S(x,y)$ for the successor
+atom. The truth of $E$ at offset $j$ is a unary formula of length
+$O(j+1)$ by nesting successor steps and alternating the variables.
+Relativize domain quantifiers to positions where the three
+bits starting there are $111$. Replace unary predicates by tests
+at the corresponding offsets in the code
+\[
+                  111\,0\,b_1\,0\,b_2\,0\cdots b_l\,0 .
+\]
+Bound variables in a unary test may shadow the other variable
+locally. Any satisfying word therefore interprets a model on its
+marked positions, whether or not it follows the intended code.
+Conversely concatenate one code per element and, for the infinite
+case, append zeros forever. The only markers are block starts.
+Any such bit sequence is realized by keeping the value across a
+one and using a fresh value across a zero; the last finite bit is
+zero. No letter tests are used. Both reductions are polynomial.
+\end{proof}
+
+\section{Comparison, limitations and verification}
+The distinction from earlier counting proofs is where adjacent
+inequality is enforced. Niewerth and Schwentick \cite[\S3]{ns}
+work with pseudo-zones and partitioned types. Niewerth
+\cite[Algorithm 11 and pp.~196--201]{thesis} compresses to border
+profiles, sets aside exceptional data values, repairs equal neighbors
+by exchanging values at positions with a common border type, and
+fills repeatable positions. The sparse counting idea and the use of
+repeatable material are not novelty claims.
+
+Here, even if every zone is indispensable, Lemma~\ref{finite}
+keeps every individual owner and path together and moves two entire
+excursions. The three joins need only share a state, not a zone
+interface. The resulting bounded coloring is imposed on \emph{all}
+occurrences of each class before any counting. In particular any
+bijection within each colored type works after the integer calculation;
+there is no exceptional small-frequency case or collision repair in
+that calculation. Conversely no palette for the original order is
+presupposed: a list of distinct-owner pairs covering all pairs of
+$n$ values, joined with fresh separators, has a clique of size $n$
+in its adjacency relation even with one state. The proof is not a
+renaming of the fixed-order assignment argument.
+
+Kara, Schwentick and Tan \cite[Theorems 2 and 7; \S6]{kst} give
+double-exponential nondeterministic bounds for their automata and
+reduce the infinite problem to finite witnesses. Here we instead
+match countably many tokens to a recurrent support directly.
+A finite maximum-score argument alone would not justify an infinite
+permutation: some tokens could escape every finite prefix. The
+alternating assignments in Lemma~\ref{inf} rule this out.
+Neither that argument nor the counting certificate treats arbitrary
+order-sensitive class languages, additional key formulas with tuples,
+or the signature with position order. Rearrangement preserves
+existence, not membership of a specified input word.
+
+\newpage\section{Verification boundary}
+The accompanying \texttt{Key.lean} uses Lean 4.36.0 and Mathlib.
+In namespace \texttt{Excursions}, \texttt{cyclic\_gain} proves both
+strict inequalities. \texttt{optimal\_palette} derives a coloring
+with values from zero through four times the number of records
+from orientation, symmetry and the numerical no-improvement
+condition. It includes the inversion decomposition, edge bound
+and inductive coloring. \texttt{local\_cap} and
+\texttt{bucket\_cap} check the two finite subtraction inequalities.
+The encoding of runs, legality of the cut, passage from maximality
+to the numerical hypothesis, infinite argument, certificate,
+complexity reductions and theorem statements about logic are
+paper proofs, not Lean theorems. With prebuilt Mathlib on
+\texttt{LEAN\_PATH} and Python 3, run \texttt{sh verify.sh}.
+
+\paragraph{Independent finite checks.}
+The script \texttt{check.py} tests the two possible signs and all
+six cut orders for every six-element subset of nine ranks (1,008
+cases). It compares the two capped remote tests with direct counts
+for all $7^6$ vectors of six class counts between zero and six, and
+checks marker alignment across all pairs of codes of each equal
+payload length from one through five. The tests do not substitute
+for the proofs, in particular for countably infinite runs.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{journal}
+M. Boja\'nczyk, C. David, A. Muscholl, T. Schwentick and L. Segoufin.
+\href{https://doi.org/10.1145/1970398.1970403}{Two-variable logic on data words}.
+\emph{ACM Trans. Comput. Logic} 12(4), 27:1--27:26 (2011).
+\href{https://www.labri.fr/perso/anca/Publications/bdmss11.pdf\#page=22}{Author version, \S10, p.~22}.
+\bibitem{lics}
+M. Boja\'nczyk, A. Muscholl, T. Schwentick, L. Segoufin and C. David.
+\href{https://www.labri.fr/perso/anca/Publications/bmssd06.pdf\#page=10}{Two-variable logic on words with data}.
+LICS 2006, 7--16.
+\bibitem{ns}
+M. Niewerth and T. Schwentick.
+\href{https://openproceedings.org/2011/conf/icdt/NiewerthS11.pdf\#page=5}{Two-variable logic and key constraints on data words}.
+ICDT 2011, 138--149.
+\bibitem{thesis}
+M. Niewerth.
+\href{https://www.theoinf.uni-bayreuth.de/pool/documents/Other/Data_Definition_Languages_for_XML_Repository_Management_Systems_thesis.pdf\#page=183}{Data Definition Languages for XML Repository Management Systems}.
+Dissertation, TU Dortmund, 2015, \S12.2.
+\bibitem{kst}
+A. Kara, T. Schwentick and T. Tan.
+\href{https://doi.org/10.1007/978-3-642-28332-1_30}{Feasible automata for two-variable logic with successor on data words}.
+LATA 2012, 351--362.
+\href{https://arxiv.org/pdf/1110.1221}{Full version, arXiv:1110.1221}. Theorem numbers refer to the full version.
+\end{thebibliography}
+\end{document}

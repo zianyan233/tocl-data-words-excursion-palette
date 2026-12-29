@@ -1,0 +1,14 @@
+$ sh verify.sh
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Excursions.optimal_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursions.local_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursions.bucket_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursions.cyclic_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursions.mono_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursions.clean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursions.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Excursions.palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+oriented triples and cut orders: 1008
+six-class histograms: 117649
+block pairs: 1364
+exit=0
