@@ -2,6 +2,8 @@
 
 **Independent preprint · 2026-12-29** · [Yuanhongde Wang](https://orcid.org/0009-0002-0915-1481) · [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex)
 
+[Zenodo DOI](https://doi.org/10.5281/zenodo.25754196)
+
 [Bojańczyk et al., TOCL 12(4), article 27, author version §10, p. 22](https://www.labri.fr/perso/anca/Publications/bdmss11.pdf#page=22). An alternative proof of the known finite-word NEXPTIME upper bound ([Niewerth, Theorem 12.2](https://www.theoinf.uni-bayreuth.de/pool/documents/Other/Data_Definition_Languages_for_XML_Repository_Management_Systems_thesis.pdf#page=183)), not a first solution. Reordering whole subruns at three equal states gives a bounded coloring before counting. The paper proves NEXPTIME-completeness of satisfiability with data equality and immediate successor on finite words and separately on omega-words, and NP-completeness of weak data automaton nonemptiness in both cases. No position order, class successor or arbitrary regular class constraints. No priority claim.
 
 [Bojańczyk 等，TOCL 12(4) 第 27 篇，作者版 §10 第 22 页](https://www.labri.fr/perso/anca/Publications/bdmss11.pdf#page=22)。有限词 NEXPTIME 上界是[已知定理（Niewerth 定理 12.2）](https://www.theoinf.uni-bayreuth.de/pool/documents/Other/Data_Definition_Languages_for_XML_Repository_Management_Systems_thesis.pdf#page=183)的另一证明，不是首次解题。以同一状态的三处切口重排整段路径，先给数据类着色再计数。纸面分别证明数据相等与直接后继下二变量逻辑在有限词、ω 词上的可满足性为 NEXPTIME 完全，以及对应弱数据自动机非空性为 NP 完全。不含位置序、类内后继或任意正则类条件。不主张优先权。

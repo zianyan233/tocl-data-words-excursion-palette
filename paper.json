@@ -36,5 +36,7 @@
       "url": "https://arxiv.org/pdf/1110.1221"
     }
   ],
-  "scope": "[Bojańczyk et al., TOCL 12(4), article 27, author version §10, p. 22](https://www.labri.fr/perso/anca/Publications/bdmss11.pdf#page=22). An alternative proof of the known finite-word NEXPTIME upper bound ([Niewerth, Theorem 12.2](https://www.theoinf.uni-bayreuth.de/pool/documents/Other/Data_Definition_Languages_for_XML_Repository_Management_Systems_thesis.pdf#page=183)), not a first solution. Reordering whole subruns at three equal states gives a bounded coloring before counting. The paper proves NEXPTIME-completeness of satisfiability with data equality and immediate successor on finite words and separately on omega-words, and NP-completeness of weak data automaton nonemptiness in both cases. No position order, class successor or arbitrary regular class constraints. No priority claim."
+  "scope": "[Bojańczyk et al., TOCL 12(4), article 27, author version §10, p. 22](https://www.labri.fr/perso/anca/Publications/bdmss11.pdf#page=22). An alternative proof of the known finite-word NEXPTIME upper bound ([Niewerth, Theorem 12.2](https://www.theoinf.uni-bayreuth.de/pool/documents/Other/Data_Definition_Languages_for_XML_Repository_Management_Systems_thesis.pdf#page=183)), not a first solution. Reordering whole subruns at three equal states gives a bounded coloring before counting. The paper proves NEXPTIME-completeness of satisfiability with data equality and immediate successor on finite words and separately on omega-words, and NP-completeness of weak data automaton nonemptiness in both cases. No position order, class successor or arbitrary regular class constraints. No priority claim.",
+  "doi": "10.5281/zenodo.25754196",
+  "zenodoDoi": "10.5281/zenodo.25754196"
 }
